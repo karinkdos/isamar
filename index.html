@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FWP Chile | Suplementos Premium para la Salud Articular y Movilidad</title>
+    
+    <!-- Meta SEO -->
+    <meta name="description" content="Descubre FWP Chile: Suplementos alimenticios premium formulados para favorecer la síntesis natural de colágeno y apoyar tu salud articular, muscular y ósea. Recibe asesoría personalizada vía WhatsApp.">
+    <meta name="keywords" content="FWP Chile, suplementos articulares, colágeno premium, bienestar muscular, salud ósea, movilidad articular, nutrición preventiva Chile">
+    <meta name="author" content="FWP Chile">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FWP Chile | Nutrición Premium & Bienestar Articular">
+    <meta property="og:description" content="Invierte en tu bienestar. Cuida tus articulaciones, fortalece tu cuerpo y disfruta una vida con mayor movimiento con el respaldo de FWP Chile.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="es_CL">
+
+    <!-- Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F2238',
+                            darkBlue: '#152C48',
+                            blue: '#1E3A8A',
+                            softBlue: '#EBF3FA',
+                            emerald: '#059669',
+                            emeraldHover: '#047857',
+                            softGreen: '#ECFDF5',
+                            gold: '#C59B27',
+                            goldLight: '#FEF3C7',
+                            grayBg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(15, 34, 56, 0.07)',
+                        'glow-green': '0 10px 25px -5px rgba(5, 150, 105, 0.4)',
+                        'card': '0 10px 30px rgba(0, 0, 0, 0.03)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js for lightweight interactions -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Inline Custom Styles -->
+    <style>
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #1E3A8A 0%, #0F2238 60%, #C59B27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .gold-border {
+            border-image: linear-gradient(to right, #C59B27, #EBF3FA) 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 bg-white antialiased selection:bg-brand-emerald selection:text-white" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Configuración del Enlace de WhatsApp Centralizado -->
+    <script>
+        // Cambiar este número por el número oficial de WhatsApp de FWP Chile (ej: 56912345678)
+        const WHATSAPP_NUMBER = "56900000000"; 
+        const DEFAULT_MESSAGE = encodeURIComponent("¡Hola, FWP Chile! Me gustaría recibir asesoría personalizada para elegir el suplemento adecuado para mi bienestar articular.");
+        
+        function getWhatsAppUrl(customText) {
+            const text = customText ? encodeURIComponent(customText) : DEFAULT_MESSAGE;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+        }
+
+        function openWhatsApp(customText) {
+            window.open(getWhatsAppUrl(customText), '_blank');
+        }
+    </script>
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="sticky top-0 z-50 bg-glass border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-brand-navy flex items-center justify-center text-white font-heading font-bold text-xl shadow-md group-hover:bg-brand-blue transition-colors">
+                    FWP
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-extrabold text-xl tracking-tight text-brand-navy">FWP CHILE</span>
+                    <span class="text-[10px] uppercase tracking-widest text-brand-gold font-semibold">Nutrición & Bienestar</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#problema" class="hover:text-brand-blue transition-colors">¿Por qué cuidarte?</a>
+                <a href="#beneficios" class="hover:text-brand-blue transition-colors">Beneficios</a>
+                <a href="#diferenciador" class="hover:text-brand-blue transition-colors">¿Por qué FWP?</a>
+                <a href="#como-funciona" class="hover:text-brand-blue transition-colors">Cómo Funciona</a>
+                <a href="#faq" class="hover:text-brand-blue transition-colors">Preguntas Frecuentes</a>
+            </nav>
+
+            <!-- CTA Primary Header -->
+            <div class="hidden sm:flex items-center gap-4">
+                <button onclick="openWhatsApp('Hola, quisiera asesoría sobre sus suplementos articulares.')" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-emerald hover:bg-brand-emeraldHover text-white text-sm font-semibold shadow-glow-green transition-all transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span>Asesoría por WhatsApp</span>
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-cloak class="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#problema" @click="mobileMenuOpen = false" class="block py-2 text-slate-700 font-medium hover:text-brand-blue">¿Por qué cuidarte?</a>
+            <a href="#beneficios" @click="mobileMenuOpen = false" class="block py-2 text-slate-700 font-medium hover:text-brand-blue">Beneficios</a>
+            <a href="#diferenciador" @click="mobileMenuOpen = false" class="block py-2 text-slate-700 font-medium hover:text-brand-blue">¿Por qué FWP?</a>
+            <a href="#como-funciona" @click="mobileMenuOpen = false" class="block py-2 text-slate-700 font-medium hover:text-brand-blue">Cómo Funciona</a>
+            <a href="#faq" @click="mobileMenuOpen = false" class="block py-2 text-slate-700 font-medium hover:text-brand-blue">Preguntas Frecuentes</a>
+            <div class="pt-2">
+                <button onclick="openWhatsApp('Hola, quisiera información y orientación sobre suplementos articulares FWP Chile.')" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-emerald text-white font-semibold shadow-md">
+                    <span>Hablar por WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-brand-softBlue/40 via-white to-white">
+        <!-- Background subtle decorative shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-softBlue blur-3xl opacity-60 pointer-events-none"></div>
+        <div class="absolute bottom-10 left-0 -ml-20 w-80 h-80 rounded-full bg-emerald-50 blur-3xl opacity-50 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Hero Text Column -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    
+                    <!-- Pill Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-gold/30 shadow-sm text-brand-navy text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                        <span>Bienestar Articular, Óseo y Muscular Premium</span>
+                    </div>
+
+                    <!-- Main H1 Headline -->
+                    <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-navy leading-tight tracking-tight">
+                        Recupera la libertad de moverte sin límites y <span class="gradient-text-gold">cuida tu cuerpo hoy.</span>
+                    </h1>
+
+                    <!-- Emotional Subtitle -->
+                    <p class="text-base sm:text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Nutrición preventiva de alta gama formulada para apoyar la salud de tus articulaciones, fortalecer huesos y músculos, y favorecer la síntesis natural de colágeno. Sin falsas promesas: orientación real y transparente.
+                    </p>
+
+                    <!-- Primary Action Area -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openWhatsApp('Hola FWP Chile, deseo una asesoría personalizada sobre salud articular.')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-brand-emerald hover:bg-brand-emeraldHover text-white text-base font-bold shadow-glow-green transition-all transform hover:-translate-y-1">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                            </svg>
+                            <span>Quiero Asesoría Personalizada</span>
+                        </button>
+                        <a href="#como-funciona" class="text-sm font-semibold text-brand-navy hover:text-brand-blue py-3 px-4 flex items-center gap-1">
+                            <span>Saber más del proceso</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- Trust Bar Bullets -->
+                    <div class="pt-4 border-t border-slate-200/80 grid grid-cols-3 gap-2 text-center lg:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-2 justify-center lg:justify-start">
+                            <div class="w-6 h-6 rounded-full bg-brand-softGreen text-brand-emerald flex items-center justify-center font-bold text-xs">✓</div>
+                            <span class="text-xs sm:text-sm text-slate-600 font-medium">Asesoría Humana</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-2 justify-center lg:justify-start">
+                            <div class="w-6 h-6 rounded-full bg-brand-softGreen text-brand-emerald flex items-center justify-center font-bold text-xs">✓</div>
+                            <span class="text-xs sm:text-sm text-slate-600 font-medium">Fórmula Premium</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-2 justify-center lg:justify-start">
+                            <div class="w-6 h-6 rounded-full bg-brand-softGreen text-brand-emerald flex items-center justify-center font-bold text-xs">✓</div>
+                            <span class="text-xs sm:text-sm text-slate-600 font-medium">Envíos a todo Chile</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Hero Visual Column -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        
+                        <!-- Main Card / Image frame -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-premium bg-white border border-slate-100 p-3">
+                            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="Estilo de vida activo y saludable FWP Chile" class="w-full h-[420px] object-cover rounded-2xl">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent rounded-2xl"></div>
+
+                            <div class="absolute bottom-6 left-6 right-6 text-white p-4 rounded-xl bg-glass border border-white/20 backdrop-blur-md">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold font-bold text-lg">
+                                        ✨
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-800">Compromiso FWP</p>
+                                        <p class="text-xs text-slate-600">Acompañamiento transparente antes de tu compra.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Stat Badge Top Right -->
+                        <div class="absolute -top-6 -right-6 hidden sm:flex items-center gap-3 p-4 bg-white rounded-2xl shadow-xl border border-slate-100 animate-bounce-slow">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-brand-emerald flex items-center justify-center font-bold">
+                                🏋️‍♂️
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Enfoque Activo</p>
+                                <p class="text-sm font-bold text-brand-navy">Movilidad & Prevención</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. EL PROBLEMA (EMPATÍA & CONEXIÓN) -->
+    <section id="problema" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Entendemos lo que sientes</span>
+                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy">
+                    ¿Sientes que tu cuerpo no responde con la misma agilidad de antes?
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Con el paso del tiempo y la actividad constante, es natural que nuestras articulaciones y músculos comiencen a dar señales. Identificar estas molestias a tiempo es el primer paso para proteger tu movilidad.
+                </p>
+            </div>
+
+            <!-- Problem Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-blue/20 transition-all hover:shadow-card group">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue shadow-sm flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        🦴
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Rigidez Matutina</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Sensación de tirantez o incomodidad en las rodillas, manos o espalda al levantarte por la mañana.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-blue/20 transition-all hover:shadow-card group">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue shadow-sm flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        🚶‍♂️
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Molestias al Caminar</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Incomodidad o falta de soltura al subir escaleras, dar un paseo largo o realizar tu deporte favorito.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-blue/20 transition-all hover:shadow-card group">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue shadow-sm flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        ⏳
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Desgaste por la Edad</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Preocupación por la pérdida progresiva de colágeno natural que ocurre habitualmente a partir de los 30 años.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-blue/20 transition-all hover:shadow-card group">
+                    <div class="w-12 h-12 rounded-xl bg-white text-brand-blue shadow-sm flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        ❌
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-2">Suplementos Sin Resultados</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Estar cansado de probar productos genéricos, de baja concentración o sin la orientación adecuada de uso.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Emotional Callout -->
+            <div class="mt-12 p-6 rounded-2xl bg-brand-softBlue/60 border border-brand-blue/10 text-center max-w-3xl mx-auto">
+                <p class="text-slate-700 font-medium text-sm sm:text-base">
+                    No tienes que resignarte a perder el ritmo de tu vida. La nutrición adecuada y preventiva es tu mejor aliada para mantenerte activo y disfrutar cada etapa sin limitaciones.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. LA SOLUCIÓN (FWP CHILE) -->
+    <section id="solucion" class="py-16 md:py-24 bg-brand-grayBg border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-emerald">Tu Aliado Integral</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy">
+                        Bienvenido al estándar premium de nutrición articular en Chile.
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        En <strong>FWP Chile</strong> entendemos que cada cuerpo tiene requerimientos distintos. No creemos en vender productos al azar, sino en entregar soluciones integrales formuladas con ingredientes de alta calidad que realmente apoyen la estructura de tu organismo.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nuestro compromiso principal es la transparencia: antes de que adquieras cualquier producto, nos tomamos el tiempo de entender tu situación actual a través de una conversación cercana por WhatsApp.
+                    </p>
+                    
+                    <div class="pt-2">
+                        <button onclick="openWhatsApp('Hola FWP Chile, me gustaría conversar sobre cómo cuidar mis articulaciones.')" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-blue text-white font-semibold transition-colors shadow-md">
+                            <span>Resolver mis dudas con un asesor</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="p-6 rounded-2xl bg-white shadow-card border border-slate-100 space-y-3">
+                        <div class="text-2xl">🌱</div>
+                        <h4 class="font-bold text-brand-navy">Ingredientes Puros</h4>
+                        <p class="text-xs text-slate-500">Selección rigurosa de materia prima con alta biodisponibilidad.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white shadow-card border border-slate-100 space-y-3 translate-y-4">
+                        <div class="text-2xl">🔬</div>
+                        <h4 class="font-bold text-brand-navy">Respaldo Técnico</h4>
+                        <p class="text-xs text-slate-500">Formulaciones alineadas con principios nutricionales probados.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white shadow-card border border-slate-100 space-y-3">
+                        <div class="text-2xl">🤝</div>
+                        <h4 class="font-bold text-brand-navy">Atención Humana</h4>
+                        <p class="text-xs text-slate-500">Asesoría directa para resolver inquietudes de uso y dosis.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white shadow-card border border-slate-100 space-y-3 translate-y-4">
+                        <div class="text-2xl">🛡️</div>
+                        <h4 class="font-bold text-brand-navy">Enfoque Seguro</h4>
+                        <p class="text-xs text-slate-500">Cumplimiento con las buenas prácticas de suplementación.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BENEFICIOS PRINCIPALES -->
+    <section id="beneficios" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Resultados que marcan la diferencia</span>
+                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy">
+                    Diseñado para sostener tu ritmo de vida
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Conoce cómo nuestros nutrientes clave trabajan en armonía con tu organismo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Benefit 1 -->
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-100 shadow-sm hover:shadow-premium transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-brand-emerald flex items-center justify-center text-2xl font-bold mb-6">
+                        ✨
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-navy mb-3">Síntesis Natural de Colágeno</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Aporta los bloques nutricionales clave que apoyan al organismo en la producción natural de colágeno, componente esencial para cartílagos, ligamentos y piel.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700">
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Mantenimiento del cartílago</li>
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Apoyo a la firmeza articular</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-100 shadow-sm hover:shadow-premium transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl font-bold mb-6">
+                        💪
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-navy mb-3">Salud Ósea, Muscular y Articular</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Combinación de minerales y vitaminas pensados para contribuir a la solidez del sistema óseo y favorecer el correcto funcionamiento muscular tras la actividad diaria.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700">
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Soporte estructural diario</li>
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Favorece la función muscular</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="p-8 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-100 shadow-sm hover:shadow-premium transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-brand-gold flex items-center justify-center text-2xl font-bold mb-6">
+                        🏃‍♀️
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-navy mb-3">Bienestar para una Vida Activa</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Ayuda a preservar la movilidad, flexibilidad y agilidad general para que continúes practicando deportes o disfrutando de tus actividades en familia sin pausas.
+                    </p>
+                    <ul class="space-y-2 text-xs font-medium text-slate-700">
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Movilidad y rango de movimiento</li>
+                        <li class="flex items-center gap-2"><span class="text-brand-emerald">✓</span> Cuidado preventivo continuo</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. ¿POR QUÉ ELEGIR FWP CHILE? -->
+    <section id="diferenciador" class="py-16 md:py-24 bg-brand-navy text-white relative overflow-hidden">
+        
+        <!-- Decorative bg blur -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-blue/30 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-emerald/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Nuestra Diferencia</span>
+                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">
+                    ¿Por qué confiar en FWP Chile?
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    No solo entregamos un suplemento; brindamos la experiencia de sentirte guiado y respaldado en todo momento.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <div class="text-3xl mb-4">🔬</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Formulaciones Científicas</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Seleccionamos ingredientes con concentraciones óptimas y respaldo nutricional para garantizar una absorción adecuada.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <div class="text-3xl mb-4">💬</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Acompañamiento Personalizado</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Te ayudamos a comprender exactamente cómo incorporar el suplemento a tu rutina y cómo maximizar sus beneficios.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                    <div class="text-3xl mb-4">🔍</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-2">Transparencia Total</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Sin promesas milagrosas. Hablamos de nutrición preventiva real, sin etiquetas engañosas ni compromisos forzados.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- CTA Banner Inside Dark Section -->
+            <div class="mt-16 text-center">
+                <button onclick="openWhatsApp('Hola FWP Chile, me gustaría solicitar orientación personalizada.')" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-brand-emerald hover:bg-brand-emeraldHover text-white text-base font-bold shadow-glow-green transition-all transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span>Hablar con un Asesor FWP</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. CÓMO FUNCIONA (3 PASOS SENCILLOS) -->
+    <section id="como-funciona" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-emerald">Paso a paso</span>
+                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy">
+                    Obtener tu asesoría es muy sencillo
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Sin registros extensos ni compras impulsivas. Te acompañamos en 3 pasos directos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                
+                <!-- Step 1 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-brand-navy text-brand-gold font-extrabold text-lg flex items-center justify-center mx-auto mb-6 shadow-md">
+                        1
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-3">Escríbenos por WhatsApp</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Haz clic en cualquiera de nuestros botones de contacto. Iniciarás un chat directo con nuestro equipo.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-brand-navy text-brand-gold font-extrabold text-lg flex items-center justify-center mx-auto mb-6 shadow-md">
+                        2
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-3">Recibe Asesoría Guiada</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Platícanos tus objetivos o molestias. Resolveremos todas tus dudas sobre ingredientes, uso y recomendaciones.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-brand-navy text-brand-gold font-extrabold text-lg flex items-center justify-center mx-auto mb-6 shadow-md">
+                        3
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-3">Elige con Total Confianza</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Selecciona el suplemento que mejor se adapte a ti y coordina tu despacho de forma segura a cualquier punto de Chile.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Interactivo Express Widget CTA -->
+            <div class="mt-16 max-w-2xl mx-auto p-6 rounded-2xl bg-slate-900 text-white shadow-xl text-center space-y-4" x-data="{ selectedGoal: 'movilidad' }">
+                <h4 class="font-heading font-bold text-lg text-brand-gold">¿Deseas orientación rápida sobre tu caso?</h4>
+                <p class="text-xs text-slate-300">Selecciona tu prioridad principal y conéctate directamente con el mensaje listo:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium">
+                    <button @click="selectedGoal = 'movilidad'" :class="selectedGoal === 'movilidad' ? 'bg-brand-emerald text-white border-transparent' : 'bg-white/10 text-slate-300 border-white/10'" class="p-3 rounded-xl border transition-all">
+                        🏃‍♂️ Recuperar Movilidad
+                    </button>
+                    <button @click="selectedGoal = 'prevencion'" :class="selectedGoal === 'prevencion' ? 'bg-brand-emerald text-white border-transparent' : 'bg-white/10 text-slate-300 border-white/10'" class="p-3 rounded-xl border transition-all">
+                        🛡️ Prevención y Colágeno
+                    </button>
+                    <button @click="selectedGoal = 'deporte'" :class="selectedGoal === 'deporte' ? 'bg-brand-emerald text-white border-transparent' : 'bg-white/10 text-slate-300 border-white/10'" class="p-3 rounded-xl border transition-all">
+                        🏋️ Desempeño Deportivo
+                    </button>
+                </div>
+
+                <div class="pt-2">
+                    <button @click="
+                        let msg = 'Hola FWP Chile, me interesa recibir asesoría enfocado en: ' + selectedGoal;
+                        openWhatsApp(msg);
+                    " class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-emerald hover:bg-brand-emeraldHover font-bold text-sm text-white shadow-md transition-all">
+                        <span>Iniciar Consulta Express por WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. COMUNIDAD Y TESTIMONIOS (PLACEHOLDER DE CONFIANZA) -->
+    <section class="py-16 md:py-24 bg-brand-grayBg border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 sm:p-12 border border-slate-100 shadow-premium text-center space-y-6">
+                
+                <div class="w-16 h-16 bg-brand-softBlue text-brand-blue rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                    👥
+                </div>
+
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy">
+                    Construyendo una comunidad orientada al bienestar
+                </h2>
+
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                    "Estamos construyendo una comunidad de clientes que priorizan su bienestar. Nuestro compromiso es ofrecer productos de calidad superior y un acompañamiento cercano, transparente y personalizado."
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    <span class="flex items-center gap-1.5"><span class="text-brand-emerald">★</span> Atención Humana</span>
+                    <span class="flex items-center gap-1.5"><span class="text-brand-emerald">★</span> Transparencia Garantizada</span>
+                    <span class="flex items-center gap-1.5"><span class="text-brand-emerald">★</span> Envíos Nacionales</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. PREGUNTAS FRECUENTES (FAQ ACCORDION) -->
+    <section id="faq" class="py-16 md:py-24 bg-white" x-data="{ activeFaq: null }">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Respuestas Claras</span>
+                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy">
+                    Preguntas Frecuentes
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Resolvemos tus dudas principales para que des el paso con tranquilidad.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button @click="activeFaq = (activeFaq === 1 ? null : 1)" class="w-full p-5 text-left font-heading font-bold text-slate-800 flex items-center justify-between gap-4 bg-slate-50/50 hover:bg-slate-50">
+                        <span>¿Cómo funciona la asesoría personalizada por WhatsApp?</span>
+                        <span class="text-brand-blue font-extrabold text-xl" x-text="activeFaq === 1 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="activeFaq === 1" x-cloak class="p-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        Al hacer clic en el botón, iniciarás un chat con uno de nuestros asesores. Podrás hacer preguntas sobre la composición, la manera adecuada de tomar el suplemento y cuál opción se ajusta mejor a tus necesidades diarias. No hay ningún compromiso de compra.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full p-5 text-left font-heading font-bold text-slate-800 flex items-center justify-between gap-4 bg-slate-50/50 hover:bg-slate-50">
+                        <span>¿Cómo sé cuál suplemento es el adecuado para mí?</span>
+                        <span class="text-brand-blue font-extrabold text-xl" x-text="activeFaq === 2 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="activeFaq === 2" x-cloak class="p-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        Depende de tus objetivos particulares: si buscas prevención del desgaste por edad, soporte para la práctica deportiva o apoyo en el bienestar articular. A través de WhatsApp te guiaremos según tu nivel de actividad y metas.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full p-5 text-left font-heading font-bold text-slate-800 flex items-center justify-between gap-4 bg-slate-50/50 hover:bg-slate-50">
+                        <span>¿Hacen envíos a todo Chile? ¿Cuánto tarda la entrega?</span>
+                        <span class="text-brand-blue font-extrabold text-xl" x-text="activeFaq === 3 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="activeFaq === 3" x-cloak class="p-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        Sí, realizamos despachos a lo largo de todo el territorio nacional chileno mediante empresas de courier certificadas. Los tiempos aproximados varían entre 24 y 72 horas hábiles según la región de destino.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button @click="activeFaq = (activeFaq === 4 ? null : 4)" class="w-full p-5 text-left font-heading font-bold text-slate-800 flex items-center justify-between gap-4 bg-slate-50/50 hover:bg-slate-50">
+                        <span>¿Cuáles son los medios de pago disponibles?</span>
+                        <span class="text-brand-blue font-extrabold text-xl" x-text="activeFaq === 4 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="activeFaq === 4" x-cloak class="p-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        Aceptamos transferencias bancarias electrónicas directas y pagos mediante tarjetas de débito o crédito a través de plataformas de pago seguras. El asesor te enviará los datos exactos durante la conversación.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all">
+                    <button @click="activeFaq = (activeFaq === 5 ? null : 5)" class="w-full p-5 text-left font-heading font-bold text-slate-800 flex items-center justify-between gap-4 bg-slate-50/50 hover:bg-slate-50">
+                        <span>¿Son estos suplementos un reemplazo para tratamientos médicos?</span>
+                        <span class="text-brand-blue font-extrabold text-xl" x-text="activeFaq === 5 ? '−' : '+'"></span>
+                    </button>
+                    <div x-show="activeFaq === 5" x-cloak class="p-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
+                        No. Nuestros suplementos alimenticios están diseñados para complementar la dieta y apoyar la salud preventiva. No son medicamentos ni sustituyen el diagnóstico o tratamiento prescrito por un profesional de la salud. Si tienes alguna condición médica preexistente, te aconsejamos consultar a tu médico.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. LLAMADO FINAL A LA ACCIÓN (FINAL CTA BANNER) -->
+    <section class="py-20 md:py-28 bg-gradient-to-br from-brand-navy via-brand-darkBlue to-brand-navy text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            
+            <div class="inline-block p-3 rounded-2xl bg-white/10 backdrop-blur-md mb-2">
+                <span class="text-brand-gold text-sm font-bold uppercase tracking-wider">Tu Salud en Buenas Manos</span>
+            </div>
+
+            <!-- Core Brand Claim -->
+            <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                "Invierte hoy en tu bienestar. Cuida tus articulaciones, fortalece tu cuerpo y disfruta una vida con mayor movimiento."
+            </h2>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+                No pospongas el cuidado de tu cuerpo. Un asesor de FWP Chile está listo para responder tus preguntas sin compromiso.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openWhatsApp('Hola FWP Chile, estoy listo para solicitar mi asesoría personalizada.')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl bg-brand-emerald hover:bg-brand-emeraldHover text-white font-bold text-lg shadow-glow-green transition-all transform hover:scale-105">
+                    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    <span>Hablar por WhatsApp Ahora</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-navy flex items-center justify-center text-white font-bold">FWP</div>
+                    <span class="font-heading font-bold text-lg text-white">FWP CHILE</span>
+                </div>
+                <p class="text-center md:text-right text-slate-400">
+                    Suplementación Nutricional Premium • Santiago de Chile
+                </p>
+            </div>
+
+            <!-- Disclaimer Legal Importante -->
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 text-slate-400 leading-relaxed space-y-2">
+                <p class="font-semibold text-slate-300 uppercase tracking-wider text-[11px]">Aviso Legal y Buenas Prácticas:</p>
+                <p>
+                    Los productos comercializados por FWP Chile corresponden a suplementos alimenticios. Su función es complementar la dieta normal con nutrientes concentrados. No son medicamentos y no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad o dolencia. La información proporcionada a través de este sitio web o en la asesoría por WhatsApp posee fines puramente informativos y educativos. Consulte con un profesional de la salud antes de iniciar cualquier régimen de suplementación.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 pt-4">
+                <p>© 2026 FWP Chile. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#faq" class="hover:text-white transition-colors">Preguntas Frecuentes</a>
+                    <span>•</span>
+                    <button onclick="openWhatsApp('Hola, quisiera información sobre políticas de despacho.')" class="hover:text-white transition-colors">Atención al Cliente</button>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- WIDGET FLOTANTE DE WHATSAPP (CRO PERMANENTE) -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+        
+        <!-- Tooltip flotante animado -->
+        <div class="hidden md:flex items-center gap-2 bg-white text-slate-800 text-xs font-bold py-2 px-4 rounded-full shadow-2xl border border-slate-100 animate-pulse">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
+            <span>¿Tienes dudas? ¡Escríbenos!</span>
+        </div>
+
+        <button onclick="openWhatsApp('Hola FWP Chile, me gustaría resolver unas dudas sobre los suplementos.')" class="w-14 h-14 rounded-full bg-brand-emerald text-white flex items-center justify-center shadow-glow-green hover:scale-110 transition-transform focus:outline-none">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+        </button>
+    </div>
+
+</body>
+</html>
